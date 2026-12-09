@@ -1,5 +1,3 @@
-"""Interfaz web del detector. Debe estar en la misma carpeta que detectar.py.
-Uso:  py app_web.py   y abre http://127.0.0.1:5000"""
 import threading
 import time
 from dataclasses import asdict
@@ -17,14 +15,13 @@ cfg = Config()
 gpu = torch.cuda.is_available()
 OPC = dict(imgsz=cfg.imgsz, device=0 if gpu else "cpu", half=gpu, verbose=False)
 
-# Modelos que puedes elegir en la página (carpetas de tus dos entrenamientos)
 NOMBRES = {"gpu": "Entrenado con GPU", "cpu": "Entrenado con CPU"}
 RUTAS = {
     "gpu": BASE / "entrenamiento_gpu" / "weights" / "best.pt",
     "cpu": BASE / "entrenamiento_cpu" / "weights" / "best.pt",
 }
 DISPONIBLES = {k: p for k, p in RUTAS.items() if p.exists()}
-if not DISPONIBLES:  # si no existen esas carpetas, usa el best.pt que encuentre
+if not DISPONIBLES:
     DISPONIBLES = {"unico": buscar_modelo(None)}
     NOMBRES["unico"] = "Modelo del proyecto"
 
@@ -34,7 +31,7 @@ _cache = {}
 def cargar(k):
     if k not in _cache:
         m = YOLO(str(DISPONIBLES[k]))
-        m.predict(np.zeros((cfg.imgsz, cfg.imgsz, 3), np.uint8), **OPC)  # calentamiento
+        m.predict(np.zeros((cfg.imgsz, cfg.imgsz, 3), np.uint8), **OPC)
         _cache[k] = m
     return _cache[k]
 
