@@ -1,0 +1,38 @@
+DATOS PARA EL INFORME (sección 8)
+========================================
+CPU: AMD Ryzen 7 7435HS
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+PyTorch 2.5.1+cu121
+
+ENTRENAMIENTOS ENCONTRADOS
+----------------------------------------
+[CPU] entrenamiento_cpu
+  Modelo base : yolov8n.pt
+  Épocas      : 10 (completadas: 10)
+  Batch       : 4
+  Tamaño img  : 416
+  Device      : cpu
+  best.pt     : 6.16 MB
+  Tiempo total: 8.9 min (results.csv)
+
+[GPU] entrenamiento_gpu
+  Modelo base : yolov8n.pt
+  Épocas      : 50 (completadas: 50)
+  Batch       : 16
+  Tamaño img  : 640
+  Device      : 0
+  best.pt     : 6.19 MB
+  Tiempo total: 5.2 min (results.csv)
+
+VELOCIDAD EN VIVO (misma fuente y mismo modelo en CPU y GPU)
+----------------------------------------
+Modelo : C:\Users\Lenovo\OneDrive\Documentos\DETECTOR DE SUEÑO\entrenamiento_gpu\weights\best.pt
+Fuente : video sesion_20261103_025736.mp4 (150 cuadros, imgsz 640)
+Midiendo en CPU... (puede tardar 1-2 minutos, no lo interrumpas)
+  CPU (FP32): 22.6 FPS  |  44.2 ms por cuadro
+Midiendo en GPU...
+  GPU (FP16): 49.9 FPS  |  20.0 ms por cuadro
+  La GPU es 2.21x la velocidad de la CPU
+
+Incluye predicción completa por cuadro (preproceso + inferencia + postproceso),
+sin contar la lectura del video.

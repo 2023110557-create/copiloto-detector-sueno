@@ -1,0 +1,12 @@
+# Entorno y caché
+env/
+__pycache__/
+.mypy_cache/
+
+# Datos con rostros (privacidad) y archivos pesados
+grabaciones/
+evidencias/
+*.mp4
+
+# Pesos intermedios 
+last.pt

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoPiloto · Vigilancia de fatiga</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}?v=3">
+</head>
+<body data-n="0">
+<div class="vig"></div>
+<div class="wrap">
+  <header>
+    <div class="marca">
+      <svg viewBox="0 0 200 100" aria-hidden="true"><path d="M8 50Q100-22 192 50Q100 122 8 50Z" fill="none" stroke="var(--c)" stroke-width="9"/><circle cx="100" cy="50" r="24" fill="var(--c)"/></svg>
+      <div><h1>CoPiloto</h1><p>Vigilancia de fatiga al volante</p></div>
+    </div>
+    <div class="der"><span id="reloj" title="Tiempo vigilado">00:00</span><span id="chip">En espera</span></div>
+  </header>
+
+  <main>
+    <section>
+      <div class="marco" id="marco">
+        <video id="v" autoplay playsinline muted></video><canvas id="o"></canvas><canvas id="m"></canvas>
+        <span class="live">Analizando</span>
+        <div id="ph"><p><b>La cámara está apagada</b>Enciéndela o sube un video para empezar a vigilar al conductor.</p></div>
+        <div id="banner"></div>
+      </div>
+
+      <div class="barra">
+        <button id="bCam" class="main" type="button">Encender cámara</button>
+        <button id="bVid" type="button">Analizar un video</button>
+        <span class="sep"></span>
+        <button id="bVista" class="sec" type="button">Vista: cajas</button>
+        <button id="bSnd" class="sec" type="button">Sonido activado</button>
+        <button id="bSil" class="sec" type="button">Silenciar 30 s</button>
+        <button id="bFull" class="sec" type="button">Pantalla completa</button>
+        <button id="bCsv" class="sec" type="button">Exportar eventos</button>
+        <button id="bRst" class="sec" type="button">Reiniciar conteos</button>
+      </div>
+      <p id="msg" role="status"></p>
+
+      <div class="ajustes">
+        <label class="aj">Modelo de detección
+          <select id="selModelo"><option>Cargando…</option></select>
+          <small>Elige cuál de tus dos entrenamientos usar.</small>
+        </label>
+        <label class="aj">Sensibilidad <output id="outConf">0.40</output>
+          <input type="range" id="rngConf" min="20" max="70" value="40" aria-label="Sensibilidad de detección">
+          <small>Más baja detecta más; más alta es más estricta.</small>
+        </label>
+      </div>
+      <input type="file" id="fVid" accept="video/*" hidden>
+    </section>
+
+    <aside class="tablero">
+      <div class="medidor">
+        <svg class="arco" viewBox="0 0 220 128" aria-hidden="true">
+          <path class="zona" d="M20 110A90 90 0 0 1 200 110" stroke="#3ee6a8" stroke-dasharray="35 100" pathLength="100"/>
+          <path class="zona" d="M20 110A90 90 0 0 1 200 110" stroke="#ffb52e" stroke-dasharray="0 35 35 100" pathLength="100"/>
+          <path class="zona" d="M20 110A90 90 0 0 1 200 110" stroke="#ff4545" stroke-dasharray="0 70 30 100" pathLength="100"/>
+          <g id="ticks"></g>
+          <path id="val" d="M20 110A90 90 0 0 1 200 110" pathLength="100"/>
+          <line id="agu" x1="110" y1="110" x2="110" y2="34"/>
+          <circle cx="110" cy="110" r="8" fill="var(--c)"/>
+        </svg>
+        <div class="num"><span id="rn">0</span><small>/100</small></div>
+        <div id="nivel">Sin señal</div>
+        <svg id="hist" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg>
+      </div>
+
+      <div class="ojo">
+        <svg id="eye" viewBox="0 0 200 100" aria-hidden="true">
+          <defs><clipPath id="cl"><path d="M8 50Q100-22 192 50Q100 122 8 50Z"/></clipPath></defs>
+          <g class="g"><g clip-path="url(#cl)"><rect width="200" height="100" fill="#f4ece1"/><circle cx="100" cy="50" r="31" fill="var(--c)"/><circle cx="100" cy="50" r="14" fill="#14110f"/><circle cx="91" cy="41" r="5" fill="#fff" opacity=".8"/></g>
+          <path d="M8 50Q100-22 192 50Q100 122 8 50Z" fill="none" stroke="var(--c)" stroke-width="5"/></g>
+        </svg>
+        <p id="ojoTxt">Sin conductor a la vista<span id="bocaTxt">La boca no se ha medido todavía</span></p>
+      </div>
+
+      <div class="datos">
+        <div><b id="dP">0%</b><span>Ojos cerrados (30 s)</span></div>
+        <div><b id="dB">0</b><span>Parpadeos por minuto</span></div>
+        <div><b id="dY">0</b><span>Bostezos en 10 min</span></div>
+        <div><b id="dI">0</b><span>Microsueños y distracciones</span></div>
+      </div>
+
+      <div class="eventos">
+        <h2>Eventos</h2>
+        <ul id="log"><li class="vacio">Aquí aparecerán los incidentes.</li></ul>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}?v=3" defer></script>
+</body>
+</html>
